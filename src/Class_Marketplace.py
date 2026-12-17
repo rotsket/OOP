@@ -7,7 +7,8 @@ class Product:
     def __init__(self, name, description, price, quantity):
         self.name = name
         self.description = description
-        self.__price = price
+        self.__price = 0
+        self.price = price
         self.quantity = quantity
 
     @classmethod
@@ -69,7 +70,7 @@ class LawnGrass(Product):
 class Category:
     name: str
     description: str
-    __products: list | None
+    __products: list | None = None
 
     categories_count: int = 0
     product_count: int = 0
@@ -97,4 +98,14 @@ class Category:
         return product_str
 
     def __str__(self):
-        return f"{self.name}, количество продуктов: {self.product_count} шт."
+        summary_products = sum(products.quanity for products in self.__products)
+        return f"{self.name}, количество продуктов: {summary_products} шт."
+
+if __name__ == "__main__":
+    test_list = {"name":"пельмень",
+                 "description":"Крутой пельмешек",
+                 "price":23,
+                 "quantity":200 }
+    product1 = Product.new_product(test_list)
+    product1.price = 21
+    print(product1.price)

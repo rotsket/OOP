@@ -47,6 +47,7 @@ class Product(BaseProduct, MixinClass):
     quantity: int
 
     def __init__(self, name, description, price, quantity):
+        super().__init__(name, description, price, quantity)
         self.name = name
         self.description = description
         self.__price = 0
@@ -109,7 +110,14 @@ class LawnGrass(Product, MixinClass):
         super().__init__(name, description, price, quantity)
 
 
-class Category:
+class BaseCategory(ABC):
+    @property
+    @abstractmethod
+    def products(self):
+        pass
+
+
+class Category(BaseCategory):
     name: str
     description: str
     __products: list | None = None
@@ -142,6 +150,24 @@ class Category:
     def __str__(self):
         summary_products = sum(products.quanity for products in self.__products)
         return f"{self.name}, количество продуктов: {summary_products} шт."
+
+class Order(BaseCategory):
+    products : list | str | None
+    def __init__(self, products, quantity):
+        self.__products = products
+        self.quantity = quantity
+        self.total_price = products.price * quantity
+
+
+    @property
+    def products(self):
+        return self.__products
+
+    def __str__(self):
+        return f"Заказ: {self.products}, кол-во: {self.quantity}, итоговая стоимость: {self.total_price}"
+
+
+
 
 # if __name__ == "__main__":
 #     grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")

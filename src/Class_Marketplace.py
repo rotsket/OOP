@@ -1,4 +1,51 @@
-class Product:
+from abc import ABC, abstractmethod
+
+
+class BaseProduct(ABC):
+    name: str
+    description: str
+    price: float
+    quantity: int
+
+    @abstractmethod
+    def __init__(self, name, description, price, quantity):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def new_product(cls, product_data):
+        pass
+
+    @property
+    @abstractmethod
+    def price(self):
+        pass
+
+    @price.setter
+    @abstractmethod
+    def price(self, value):
+        pass
+
+    @abstractmethod
+    def __str__(self):
+        pass
+
+    @abstractmethod
+    def __add__(self, other):
+        pass
+
+class MixinClass():
+    def __init__(self, *args, **kwargs):
+        super().__init__(args, kwargs)
+        print(repr(self))
+    def __repr__(self):
+        inheritance = []
+        for k, v in self.__dict__.items():
+            inheritance.append(f"{k}={repr(v)}")
+        return f"{self.__class__.__name__}{inheritance}"
+
+
+class Product(BaseProduct, MixinClass):
     name: str
     description: str
     price: float | int
@@ -41,7 +88,7 @@ class Product:
             return self.price * self.quantity + other.price * other.quantity
 
 
-class Smartphone(Product):
+class Smartphone(Product, MixinClass):
     efficiency: float
     model: str
     memory: int
@@ -55,7 +102,7 @@ class Smartphone(Product):
         super().__init__(name, description, price, quantity)
 
 
-class LawnGrass(Product):
+class LawnGrass(Product, MixinClass):
     country: str
     germination_period: int
     color: str
@@ -101,11 +148,12 @@ class Category:
         summary_products = sum(products.quanity for products in self.__products)
         return f"{self.name}, количество продуктов: {summary_products} шт."
 
-if __name__ == "__main__":
-    test_list = {"name":"пельмень",
-                 "description":"Крутой пельмешек",
-                 "price":23,
-                 "quantity":200 }
-    product1 = Product.new_product(test_list)
-    product1.price = 21
-    print(product1.price)
+# if __name__ == "__main__":
+#     grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
+#     test_list = {"name":"пельмень",
+#                  "description":"Крутой пельмешек",
+#                  "price":23,
+#                  "quantity":200 }
+#     product1 = Product.new_product(test_list)
+#     product1.price = 21
+#     print(repr(grass1)

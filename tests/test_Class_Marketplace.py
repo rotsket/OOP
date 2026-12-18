@@ -1,6 +1,6 @@
 import pytest
 
-from src.Class_Marketplace import Product, Category, Smartphone, LawnGrass, BaseProduct
+from src.Class_Marketplace import Product, Category, Smartphone, LawnGrass, BaseProduct, BaseCategory, Order
 
 
 @pytest.fixture(autouse=True)
@@ -176,7 +176,25 @@ def test_Category_subclass(category_fruits):
     with pytest.raises(TypeError):
         grass1 + category1
 
+def test_Order(apple):
+    product1 = Product(*apple)
+    order = Order(product1, 3)
 
+    assert order.products == product1
+    assert order.quantity == 3
+    assert order.total_price == 300
+    assert str(order) == f"Заказ: {product1}, кол-во: 3, итоговая стоимость: 300"
+
+
+def test_BaseCategory():
+    with pytest.raises(TypeError):
+        BaseCategory()
+
+    class InvalidCategory(BaseCategory):
+        pass
+
+    with pytest.raises(TypeError):
+        InvalidCategory()
 
 
 

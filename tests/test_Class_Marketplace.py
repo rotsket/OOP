@@ -1,6 +1,6 @@
 import pytest
 
-from src.Class_Marketplace import Product, Category, Smartphone, LawnGrass
+from src.Class_Marketplace import Product, Category, Smartphone, LawnGrass, BaseProduct
 
 
 @pytest.fixture(autouse=True)
@@ -30,6 +30,8 @@ def test_Product(apple, banana, capsys):
                              "S23 Ultra", 256, "Серый")
     product1 = Product(*apple)
     product2 = Product(*banana)
+
+    assert Smartphone.__name__ == "Smartphone"
 
     assert product1.name == "apple"
     assert product2.name == "banana"
@@ -78,6 +80,23 @@ def test_Product(apple, banana, capsys):
     assert captured.out.strip() == "Цена не должна быть нулевая или отрицательная"
     assert product1.price == 123
 
+    class InvalidAbc(BaseProduct):
+        pass
+
+    assert InvalidAbc.__name__ == "InvalidAbc"
+
+    with pytest.raises(TypeError):
+        BaseProduct("Товар", "Описание", 100, 10)
+
+    with pytest.raises(TypeError):
+        InvalidAbc("Товар", "Описание", 100, 10)
+
+    print(repr(smartphone1))
+    captured = capsys.readouterr()
+    assert captured.out.strip() == ('Smartphone[\'efficiency=95.5\', "model=\'S23 Ultra\'", \'memory=256\', '
+ '"color=\'Серый\'", "name=\'Samsung Galaxy S23 Ultra\'", '
+ '"description=\'256GB, Серый цвет, 200MP камера\'", '
+ "'_Product__price=180000.0', 'quantity=5']")
 
 
 def test_Category(category_fruits, apple, banana):

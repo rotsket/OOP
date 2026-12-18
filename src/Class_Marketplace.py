@@ -2,11 +2,6 @@ from abc import ABC, abstractmethod
 
 
 class BaseProduct(ABC):
-    name: str
-    description: str
-    price: float
-    quantity: int
-
     @abstractmethod
     def __init__(self, name, description, price, quantity):
         pass

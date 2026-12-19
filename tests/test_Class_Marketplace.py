@@ -67,7 +67,18 @@ def test_Product(apple, banana, capsys):
     invalid_product1 = Product("товар", "проверка на отрицательные числа", -1000, -5)
     captured = capsys.readouterr()
 
-    assert captured.out.strip() == "Цена не должна быть нулевая или отрицательная"
+    assert captured.out.strip() == ("Smartphone(efficiency=95.5, model='S23 Ultra', memory=256, color='Серый', "
+ "name='Samsung Galaxy S23 Ultra', description='256GB, Серый цвет, 200MP "
+ "камера', _Product__price=180000.0, quantity=5)\n"
+ 'Product(name=\'apple\', description="it\'s very good apple", '
+ '_Product__price=100, quantity=10)\n'
+ 'Product(name=\'banana\', description="it\'s very good banana", '
+ '_Product__price=100, quantity=10)\n'
+ "Product(name='пельмень', description='Крутой пельмешек', _Product__price=23, "
+ 'quantity=200)\n'
+ 'Цена не должна быть нулевая или отрицательная\n'
+ "Product(name='товар', description='проверка на отрицательные числа', "
+ '_Product__price=0, quantity=-5)')
     assert invalid_product1.price == 0
     assert invalid_product1 + product1 == 1000
 
@@ -93,11 +104,9 @@ def test_Product(apple, banana, capsys):
 
     print(repr(smartphone1))
     captured = capsys.readouterr()
-    assert captured.out.strip() == ('Smartphone[\'efficiency=95.5\', "model=\'S23 Ultra\'", \'memory=256\', '
- '"color=\'Серый\'", "name=\'Samsung Galaxy S23 Ultra\'", '
- '"description=\'256GB, Серый цвет, 200MP камера\'", '
- "'_Product__price=180000.0', 'quantity=5']")
-
+    assert captured.out.strip() == ("Smartphone(efficiency=95.5, model='S23 Ultra', memory=256, color='Серый', "
+ "name='Samsung Galaxy S23 Ultra', description='256GB, Серый цвет, 200MP "
+ "камера', _Product__price=180000.0, quantity=5)")
 
 def test_Category(category_fruits, apple, banana):
     category = Category(*category_fruits)

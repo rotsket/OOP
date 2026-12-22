@@ -17,6 +17,10 @@ def banana():
 def category_fruits():
     return "fruits", "Здесь находятся товары которые фрукты", None
 
+@pytest.fixture(autouse=True)
+def reset_counters():
+    Category.categories_count = 0
+    Category.product_count = 0
 
 class NotAProduct:
     def __init__(self, name, price, quantity):
@@ -25,7 +29,7 @@ class NotAProduct:
         self.quantity = quantity
 
 
-def test_Product(apple, banana, capsys):
+def test_Product(apple, banana , capsys):
     smartphone1 = Smartphone("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5,
                              "S23 Ultra", 256, "Серый")
     product1 = Product(*apple)
@@ -63,31 +67,22 @@ def test_Product(apple, banana, capsys):
     test_product = Product.new_product(test_list)
     assert str(test_product) == "пельмень, 23руб . Остаток: 200шт"
 
-    # product1
-    invalid_product1 = Product("товар", "проверка на отрицательные числа", -1000, -5)
-    captured = capsys.readouterr()
 
-    assert captured.out.strip() == ("Smartphone(efficiency=95.5, model='S23 Ultra', memory=256, color='Серый', "
- "name='Samsung Galaxy S23 Ultra', description='256GB, Серый цвет, 200MP "
- "камера', _Product__price=180000.0, quantity=5)\n"
- 'Product(name=\'apple\', description="it\'s very good apple", '
- '_Product__price=100, quantity=10)\n'
- 'Product(name=\'banana\', description="it\'s very good banana", '
- '_Product__price=100, quantity=10)\n'
- "Product(name='пельмень', description='Крутой пельмешек', _Product__price=23, "
- 'quantity=200)\n'
- 'Цена не должна быть нулевая или отрицательная\n'
- "Product(name='товар', description='проверка на отрицательные числа', "
- '_Product__price=0, quantity=-5)')
-    assert invalid_product1.price == 0
-    assert invalid_product1 + product1 == 1000
+
+
+    with pytest.raises(ValueError):
+        invalid_product2 = Product("товар", "проверка на отрицательные числа", -1000, -5)
+
 
 
     product1.price = 123
     assert product1.price == 123
 
+
+    capsys.readouterr()
     product1.price = -50
     captured = capsys.readouterr()
+
     assert captured.out.strip() == "Цена не должна быть нулевая или отрицательная"
     assert product1.price == 123
 
@@ -108,7 +103,10 @@ def test_Product(apple, banana, capsys):
  "name='Samsung Galaxy S23 Ultra', description='256GB, Серый цвет, 200MP "
  "камера', _Product__price=180000.0, quantity=5)")
 
-def test_Category(category_fruits, apple, banana):
+    with pytest.raises(ValueError):
+        invalid_product3 = Product("товар", "проверка на отрицательные числа", 0, 0)
+
+def test_Category(category_fruits, apple, categors , banana):
     category = Category(*category_fruits)
 
     assert category.name == "fruits"
@@ -137,8 +135,17 @@ def test_Category(category_fruits, apple, banana):
     with pytest.raises(TypeError):
         category.add_product(invalid_class)
 
+    product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
+    product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
+    product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+
+    categors =  Category("Смартфоны", "Категория смартфонов", [product1, product2, product3])
+    assert categors.middle_price() == None
+
+
 
 def test_Product_subclass(apple):
+
     smartphone1 = Smartphone("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5,
                              "S23 Ultra", 256, "Серый")
     smartphone2 = Smartphone("Iphone 15", "512GB, Gray space", 210000.0, 8, 98.2, "15", 512, "Gray space")

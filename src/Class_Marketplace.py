@@ -53,6 +53,8 @@ class Product(MixinClass, BaseProduct):
         self.price = price
         self.quantity = quantity
         super().__init__(name, description, price, quantity)
+        if self.quantity <= 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
 
     @classmethod
     def new_product(cls, product_data):
@@ -147,6 +149,19 @@ class Category(BaseCategory):
             product_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return product_str
 
+    def middle_price(self):
+        try:
+            summ_products = sum([x.price for x in self.__products])
+            len_products = len(self.__products)
+            return round(summ_products / len_products, 2)
+        except ZeroDivisionError:
+            print("На ноль делить нельзя")
+            return 0
+        except TypeError:
+            print(f"Объект  пуст: {self.__products}")
+            return 0
+
+
     def __str__(self):
         summary_products = sum(products.quantity for products in self.__products)
         return f"{self.name}, количество продуктов: {summary_products} шт."
@@ -170,12 +185,12 @@ class Order(BaseCategory):
 
 
 
-if __name__ == "__main__":
-    grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
-    test_list = {"name":"пельмень",
-                 "description":"Крутой пельмешек",
-                 "price":23,
-                 "quantity":200 }
-    product1 = Product.new_product(test_list)
-    product1.price = 21
-    print(repr(grass1))
+# if __name__ == "__main__":
+#     grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 0, "Россия", "7 дней", "Зеленый")
+#     test_list = {"name":"пельмень",
+#                  "description":"Крутой пельмешек",
+#                  "price":23,
+#                  "quantity":200 }
+#     product1 = Product.new_product(test_list)
+#     product1.price = 21
+#     print(repr(grass1))

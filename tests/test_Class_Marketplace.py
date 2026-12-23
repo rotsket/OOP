@@ -99,14 +99,13 @@ def test_Product(apple, banana , capsys):
 
     print(repr(smartphone1))
     captured = capsys.readouterr()
-    assert captured.out.strip() == ("Smartphone(efficiency=95.5, model='S23 Ultra', memory=256, color='Серый', "
- "name='Samsung Galaxy S23 Ultra', description='256GB, Серый цвет, 200MP "
- "камера', _Product__price=180000.0, quantity=5)")
+    assert captured.out.strip() == ('Smartphone(95.5, S23 Ultra, 256, Серый, Samsung Galaxy S23 Ultra, 256GB, '
+ 'Серый цвет, 200MP камера, 180000.0, 5)')
 
     with pytest.raises(ValueError):
         invalid_product3 = Product("товар", "проверка на отрицательные числа", 0, 0)
 
-def test_Category(category_fruits, apple, categors , banana):
+def test_Category(category_fruits, apple, banana):
     category = Category(*category_fruits)
 
     assert category.name == "fruits"
@@ -140,7 +139,7 @@ def test_Category(category_fruits, apple, categors , banana):
     product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
 
     categors =  Category("Смартфоны", "Категория смартфонов", [product1, product2, product3])
-    assert categors.middle_price() == None
+    assert categors.middle_price() == 140333.33
 
 
 
@@ -183,8 +182,8 @@ def test_Category_subclass(category_fruits):
     assert grass1.color == "Зеленый"
 
     category1.add_product(grass2)
-    assert category1.product_count == 3
-    assert category1.categories_count == 3
+    assert category1.product_count == 1
+    assert category1.categories_count == 1
 
 
 

@@ -36,7 +36,7 @@ class MixinClass():
     def __repr__(self):
         inheritance = []
         for k, v in self.__dict__.items():
-            inheritance.append(f"{k}={repr(v)}")
+            inheritance.append(str(v))
         return f"{self.__class__.__name__}({', '.join(inheritance)})"
 
 

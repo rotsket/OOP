@@ -29,10 +29,12 @@ class BaseProduct(ABC):
     def __add__(self, other):
         pass
 
+
 class MixinClass():
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         print(repr(self))
+
     def __repr__(self):
         inheritance = []
         for k, v in self.__dict__.items():
@@ -161,7 +163,6 @@ class Category(BaseCategory):
             print(f"Объект  пуст: {self.__products}")
             return 0
 
-
     def __str__(self):
         summary_products = sum(products.quantity for products in self.__products)
         return f"{self.name}, количество продуктов: {summary_products} шт."
@@ -169,11 +170,11 @@ class Category(BaseCategory):
 
 class Order(BaseCategory):
     products : list | str | None
+
     def __init__(self, products, quantity):
         self.__products = products
         self.quantity = quantity
         self.total_price = products.price * quantity
-
 
     @property
     def products(self):
@@ -181,16 +182,3 @@ class Order(BaseCategory):
 
     def __str__(self):
         return f"Заказ: {self.products}, кол-во: {self.quantity}, итоговая стоимость: {self.total_price}"
-
-
-
-
-# if __name__ == "__main__":
-#     grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 0, "Россия", "7 дней", "Зеленый")
-#     test_list = {"name":"пельмень",
-#                  "description":"Крутой пельмешек",
-#                  "price":23,
-#                  "quantity":200 }
-#     product1 = Product.new_product(test_list)
-#     product1.price = 21
-#     print(repr(grass1))
